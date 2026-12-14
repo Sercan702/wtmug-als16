@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="shieldL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c7d2fe"/>
+      <stop offset="100%" stop-color="#a5b4fc"/>
+    </linearGradient>
+    <linearGradient id="shieldR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Arka plan -->
+  <rect width="192" height="192" rx="38" fill="url(#bg)"/>
+
+  <!-- Kalkan sol yarı -->
+  <path d="M96 32 L44 58 v38 c0 32 22 52 52 58 V32 Z" fill="url(#shieldL)"/>
+
+  <!-- Kalkan sağ yarı -->
+  <path d="M96 32 L148 58 v38 c0 32 -22 52 -52 58 V32 Z" fill="url(#shieldR)"/>
+
+  <!-- Onay işareti -->
+  <path d="M70 96 l18 18 l36 -36"
+        stroke="#ffffff" stroke-width="11"
+        fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- İmza çizgisi (alt süs) -->
+  <path d="M60 142 q18 -10 36 0 t36 0"
+        stroke="#ffffff" stroke-width="3.5" opacity="0.55"
+        fill="none" stroke-linecap="round"/>
+</svg>

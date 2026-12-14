@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>İmza Doğrulama</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-5z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+      <span>İmza Doğrulama</span>
+    </div>
+    <div class="step-badge" id="stepBadge">1 / 4</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main id="main">
+
+<!-- ===================== AŞAMA 1 ===================== -->
+<section class="screen active" id="screen1">
+  <div class="card">
+    <h2 class="card-title">⚙️ Kontrolör Ayarları</h2>
+    <p class="card-sub">Doğrulama işlemi için gerekli parametreleri belirleyin.</p>
+
+    <div class="form-group">
+      <label class="form-label">Ardışık İmza Sayısı</label>
+      <div class="segmented" id="sigCountGroup">
+        <button class="seg-btn" data-val="3">3</button>
+        <button class="seg-btn active" data-val="5">5</button>
+        <button class="seg-btn" data-val="10">10</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Minimum Örtüşme Eşiği: <span id="thresholdVal" class="accent">%85</span></label>
+      <input type="range" id="thresholdRange" min="50" max="100" value="85" class="slider">
+      <div class="range-labels"><span>%50</span><span>%100</span></div>
+    </div>
+
+    <div class="info-box">
+      <strong>🔒 Gizlilik:</strong> Tüm işlemler cihazınızda gerçekleşir. Hiçbir veri sunucuya gönderilmez.
+    </div>
+
+    <button class="btn btn-primary btn-block" id="btnStart2">İlerle → Evrak İmzası</button>
+  </div>
+</section>
+
+<!-- ===================== AŞAMA 2 ===================== -->
+<section class="screen" id="screen2">
+  <div class="card">
+    <h2 class="card-title">📄 Evrak İmzası Yükle</h2>
+    <p class="card-sub">Islak imzayı dairesel çerçeve içine yerleştirin. Parmakla sürükleyip iki parmakla yakınlaştırabilirsiniz.</p>
+
+    <div class="capture-area">
+      <div class="circle-wrap" id="circleWrap2">
+        <video id="video2" autoplay playsinline muted style="display:none"></video>
+        <canvas id="editCanvas2"></canvas>
+        <div class="circle-guide"></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btnCamera2">📷 Kamera</button>
+      <button class="btn btn-secondary" id="btnGallery2">🖼️ Galeri</button>
+      <button class="btn btn-secondary" id="btnShot2" style="display:none">⭕ Çek</button>
+    </div>
+
+    <input type="file" id="fileInput2" accept="image/*" style="display:none">
+
+    <div id="editTools2" style="display:none">
+      <div class="tool-row">
+        <button class="tool-btn active" id="toolPan2" title="Taşı / Yakınlaştır">✋</button>
+        <button class="tool-btn" id="toolErase2" title="Silgi">🧹</button>
+      </div>
+
+      <div class="form-group" style="margin-top:14px">
+        <label class="form-label">Siyah-Beyaz Eşiği: <span id="bwVal2" class="accent">128</span></label>
+        <input type="range" id="bwRange2" min="0" max="255" value="128" class="slider">
+      </div>
+
+      <div class="form-group" id="eraserGroup2" style="display:none">
+        <label class="form-label">Silgi Boyutu: <span id="eraserVal2" class="accent">20</span> px</label>
+        <input type="range" id="eraserRange2" min="5" max="80" value="20" class="slider">
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn btn-ghost" id="btnUndo2">↶ Geri Al</button>
+          <button class="btn btn-ghost" id="btnResetErase2">↺ Sıfırla</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btnStart3" style="margin-top:14px">İlerle → İmza Atma</button>
+    </div>
+
+    <button class="btn btn-ghost btn-block" id="btnBack1" style="margin-top:10px">← Geri</button>
+  </div>
+</section>
+
+<!-- ===================== AŞAMA 3 ===================== -->
+<section class="screen" id="screen3">
+  <div class="warning-banner">
+    ⚠️ Sayın kontrolör, imzalı evrakı imza sahibinin göremeyeceği bir konumda tutunuz.
+  </div>
+
+  <div class="card">
+    <div class="sig-status">
+      <span class="sig-counter" id="sigCounter">İmza 1 / 5</span>
+      <span class="sig-done" id="sigDone">✓ 0 tamamlandı</span>
+    </div>
+
+    <div class="sig-canvas-wrap">
+      <canvas id="signCanvas"></canvas>
+      <div class="circle-guide"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btnClearSig">🗑️ Temizle</button>
+      <button class="btn btn-primary" id="btnNextSig">Sonraki İmza →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AŞAMA 4 ===================== -->
+<section class="screen" id="screen4">
+  <div class="card">
+    <h2 class="card-title">🔍 Analiz Sonucu</h2>
+
+    <div id="analyzingBox" class="analyzing">
+      <div class="spinner"></div>
+      <div class="analyze-progress">
+        <div class="prog-text" id="progText">Hazırlanıyor…</div>
+        <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+        <div class="prog-detail" id="progDetail"></div>
+      </div>
+    </div>
+
+    <div id="resultBox" style="display:none">
+      <div class="verdict" id="verdict"></div>
+      <div class="best-score-box" id="bestScoreBox"></div>
+      <h3 class="section-title">İmza Karşılaştırmaları</h3>
+      <div class="results-list" id="resultsList"></div>
+      <button class="btn btn-primary btn-block" id="btnRestart" style="margin-top:20px">🔄 Yeni Doğrulama</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
